@@ -59,7 +59,10 @@ export const GameBoard: React.FC<GameBoardProps> = ({ tiles, onMove }) => {
         boardCells.push(
           <div key={`${row}-${col}`} className="relative">
             {/* 背景格子 */}
-            <div className="w-16 h-16 bg-gray-200 rounded-md border-2 border-gray-300" />
+            <div className="w-16 h-16 bg-gradient-to-br from-gray-200 via-gray-100 to-gray-200 rounded-lg border border-gray-300 shadow-inner relative overflow-hidden">
+              {/* 微妙的高光效果 */}
+              <div className="absolute inset-0 bg-gradient-to-br from-white/20 to-transparent"></div>
+            </div>
             {/* 方块（如果存在） */}
             {tile && (
               <div className="absolute inset-0">
@@ -75,12 +78,17 @@ export const GameBoard: React.FC<GameBoardProps> = ({ tiles, onMove }) => {
 
   return (
     <div 
-      className="bg-gray-400 p-2 rounded-lg shadow-lg cursor-pointer select-none"
+      className="bg-gradient-to-br from-gray-500 via-gray-400 to-gray-500 p-3 rounded-2xl shadow-luxury cursor-pointer select-none relative overflow-hidden"
       onTouchStart={handleTouchStart}
       onTouchEnd={handleTouchEnd}
       style={{ touchAction: 'none' }}
     >
-      <div className="grid grid-cols-4 gap-2">
+      {/* 棋盘装饰效果 */}
+      <div className="absolute inset-0 bg-gradient-to-br from-white/10 to-transparent rounded-2xl"></div>
+      <div className="absolute inset-0 bg-gradient-to-tl from-black/5 to-transparent rounded-2xl"></div>
+      
+      {/* 棋盘网格 */}
+      <div className="grid grid-cols-4 gap-2 relative z-10">
         {renderBoard()}
       </div>
     </div>
